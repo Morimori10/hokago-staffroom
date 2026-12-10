@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="全国の先生と、授業のアイデアや学級の悩みを共有する無料オンラインコミュニティ。月1回の交流会、日々のチャット。匿名・見るだけでもOK。">
 <title>明日、教室で試したくなるアイデアが見つかる。｜放課後の職員室</title>
-<link rel="canonical" href="https://morimori10.github.io/hokago-staffroom/">
+<link rel="canonical" href="https://hokago-staffroom.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="放課後の職員室">
 <meta property="og:title" content="明日、教室で試したくなるアイデアが見つかる。">
 <meta property="og:description" content="全国の先生と、授業のアイデアや学級の悩みを共有する無料オンラインコミュニティ。月1回の交流会、日々のチャット。匿名・見るだけでもOK。">
-<meta property="og:url" content="https://morimori10.github.io/hokago-staffroom/">
-<meta property="og:image" content="https://morimori10.github.io/hokago-staffroom/ogp.jpg">
+<meta property="og:url" content="https://hokago-staffroom.pages.dev/">
+<meta property="og:image" content="https://hokago-staffroom.pages.dev/ogp.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="明日、教室で試したくなるアイデアが見つかる。">
 <meta name="twitter:description" content="全国の先生と、授業のアイデアや学級の悩みを共有する無料オンラインコミュニティ。月1回の交流会、日々のチャット。匿名・見るだけでもOK。">
-<meta name="twitter:image" content="https://morimori10.github.io/hokago-staffroom/ogp.jpg">
+<meta name="twitter:image" content="https://hokago-staffroom.pages.dev/ogp.jpg">
 <meta name="twitter:image:alt" content="明日、教室で試したくなるアイデアが見つかる。 放課後の職員室のロゴと先生たちのAI生成イメージ写真。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -538,10 +538,17 @@ h1,h2,h3,h4{line-break:strict;text-wrap:balance}
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   gtag('js', new Date());
-  const isPublishedLP = location.protocol === 'https:' &&
-    location.hostname === 'morimori10.github.io' &&
-    location.pathname.startsWith('/hokago-staffroom/');
+  const isPublishedLP = location.protocol === 'https:' && (
+    location.hostname === 'hokago-staffroom.pages.dev' ||
+    (location.hostname === 'morimori10.github.io' &&
+      location.pathname.startsWith('/hokago-staffroom/'))
+  );
   if (isPublishedLP) {
+    const cleanURL = new URL(location.href);
+    if (cleanURL.searchParams.get('utm_source') === 'chatgpt.com') {
+      cleanURL.searchParams.delete('utm_source');
+      history.replaceState(history.state, '', cleanURL.pathname + cleanURL.search + cleanURL.hash);
+    }
     gtag('config', 'G-GLE2KLJYC0', {
       allow_google_signals: false,
       allow_ad_personalization_signals: false
